@@ -37,8 +37,8 @@ jobs:
         run: python notify.py ${{ inputs.test && '--test' || '' }}
       - name: Save data back to the repo
         run: |
-          git config user.name "scene-bot"
-          git config user.email "scene-bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data
           git diff --cached --quiet || git commit -m "Update drops"
           git pull --rebase -q && git push
